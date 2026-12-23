@@ -3,7 +3,7 @@ ____  ___ __   __
 | __|/ _ \\ \ / /
 | _|| (_) |> w <
 |_|  \___//_/ \_\
-FOX's EmojiAPI v1.1
+FOX's EmojiAPI v1.1b
 
 Github: https://github.com/Bitslayn/EmojiAPI
 ]]
@@ -28,8 +28,11 @@ do
 	local uuid = "1a455534-f020-4195-a1aa-6302b73c65ae"
 	local head = world.newItem(string.format("player_head{SkullOwner:{Id:[I;%d,%d,%d,%d]}}", client.uuidToIntArray(uuid)))
 
-	models:newItem(""):setItem(head):scale(0)
-	models:newPart("", "Portrait"):newItem(""):setItem(head):scale(0)
+	local player_root = models:newPart("")
+	local portrait_root = models:newPart("", "Portrait")
+
+	player_root:newItem(""):setItem(head):scale(0)
+	portrait_root:newItem(""):setItem(head):scale(0)
 
 	-- Asyncrhonously awaits assets
 
@@ -42,6 +45,8 @@ do
 		aliases = providers.aliases
 
 		loaded = true
+		player_root:remove()
+		portrait_root:remove()
 
 		events.world_render:remove(await)
 	end
