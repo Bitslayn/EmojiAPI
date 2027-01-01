@@ -3,7 +3,7 @@ ____  ___ __   __
 | __|/ _ \\ \ / /
 | _|| (_) |> w <
 |_|  \___//_/ \_\
-FOX's EmojiAPI v1.1b
+FOX's EmojiAPI v1.1
 
 Github: https://github.com/Bitslayn/EmojiAPI
 ]]
